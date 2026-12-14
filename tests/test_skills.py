@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["life-commands", "client-session", "bot-design-v2", "crosscheck"]
+SKILLS = ["life-commands", "client-session", "bot-design-v2", "crosscheck", "visual-story"]
 MAX_SKILL_BYTES = 8000
 
 # Each pattern has its first character in a bracket so this file never matches itself.
@@ -120,6 +120,11 @@ class Privacy(unittest.TestCase):
             text = p.read_text(encoding="utf-8", errors="ignore")
             for pat in DENY_WORDS:
                 self.assertIsNone(re.search(pat, text), f"{p.relative_to(ROOT)} matches {pat}")
+
+    def test_visual_story_has_no_private_attribution(self):
+        text = (ROOT / "visual-story" / "SKILL.md").read_text(encoding="utf-8")
+        private_terms = r"\b(?:[N]EXUS|[H]erald|[L]achie|[C]yberFreedom|[G]rok|fleet|owner|[M]cWilliam)\b"
+        self.assertIsNone(re.search(private_terms, text, re.IGNORECASE))
 
     def test_no_denied_shapes(self):
         for p in tracked_files():

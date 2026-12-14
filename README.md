@@ -1,6 +1,6 @@
 # skills
 
-Four agent skills from the playbook that runs my Grok Bot agent fleet, cleaned for public use. They are plain Markdown files, so they work on any agent harness that can load a `SKILL.md` or take instructions as a system prompt.
+Five agent skills from the playbook that runs my Grok Bot agent fleet, cleaned for public use. They are plain Markdown files, so they work on any agent harness that can load a `SKILL.md` or take instructions as a system prompt.
 
 Author: **LachieFREEDOM** · License: MIT
 
@@ -22,12 +22,13 @@ Each skill is one folder with one `SKILL.md`. Private configuration, ids, names 
 | client-session | One client per conversation. The client's row is the record and chat memory is scratch. Opens from the row, closes by rewriting current state and reading it back. | [client-session/SKILL.md](client-session/SKILL.md) |
 | bot-design-v2 | How to design an agent: outcome versus process, unwritten rules, owner-first (extend before you create), a four-field profile, wake triggers, and verified routines. | [bot-design-v2/SKILL.md](bot-design-v2/SKILL.md) |
 | crosscheck | Independent falsification. A second run on a different model family checks a claim against a source hierarchy and separates observation, inference and opinion, with a confidence score and an explicit UNVERIFIED list. | [crosscheck/SKILL.md](crosscheck/SKILL.md) |
+| visual-story | Plans an infographic series around one idea per image. Chooses a visual device for each beat, defaults to light mode, renders HTML or SVG to PNG, and checks that the images make sense on their own. | [visual-story/SKILL.md](visual-story/SKILL.md) |
 
 ## Use a skill
 
 Copy the skill's folder into wherever your harness loads skills from, or paste the body of `SKILL.md` into your agent's instructions. The front matter has a `name` and a `description` that starts with "Use when", so an agent can decide when to load it.
 
-## Why these four
+## Why these five
 
 Each one is a rule about trust rather than a prompt trick:
 
@@ -35,6 +36,7 @@ Each one is a rule about trust rather than a prompt trick:
 - **client-session:** one record per client, so nothing leaks between clients.
 - **bot-design-v2:** default to zero new agents, and an agent is four fields.
 - **crosscheck:** the author never certifies its own answer.
+- **visual-story:** a picture that needs a caption has not explained itself yet.
 
 ## Tests
 
